@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite commutative ring $R$ with identity",
+      "id": "finite_unital_commutative_rings",
+      "lean_fragment": "  ∀ (R : Type u) [CommRing R] [Fintype R] [DecidableEq R],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The one-step transition probability from $y$ to $x$ is\n$$\nP_\\alpha(y,x)=\\frac{\\alpha\\,|\\{r\\in R:y+r=x\\}|}{|R|}\n+\\frac{(1-\\alpha)\\,|\\{r\\in R:yr=x\\}|}{|R|}.\n$$",
+      "id": "uniform_transition",
+      "lean_fragment": "noncomputable def AyyerSinglaDenominator.transition {R : Type u}\n    [CommRing R] [Fintype R] [DecidableEq R] (α : ℝ) (y x : R) : ℝ :=\n  α * ((univ.filter fun r : R => y + r = x).card : ℝ) / Fintype.card R +\n    (1 - α) * ((univ.filter fun r : R => y * r = x).card : ℝ) / Fintype.card R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $\\alpha$ in the interval, a stationary distribution is a function $\\pi_\\alpha:R\\to\\mathbb{R}$ with nonnegative entries, $\\sum_{x\\in R}\\pi_\\alpha(x)=1$, and $\\pi_\\alpha(x)=\\sum_{y\\in R}\\pi_\\alpha(y)P_\\alpha(y,x)$ for every $x\\in R$.",
+      "id": "stationary_probability_vector",
+      "lean_fragment": "def AyyerSinglaDenominator.Stationary {R : Type u}\n    [CommRing R] [Fintype R] [DecidableEq R] (α : ℝ) (π : R → ℝ) : Prop :=\n  (∀ x, 0 ≤ π x) ∧ (∑ x, π x) = 1 ∧\n    ∀ x, π x = ∑ y, π y * AyyerSinglaDenominator.transition α y x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $R$, can one choose $D\\in\\mathbb{Q}[X]$ and $N_x\\in\\mathbb{Q}[X]$ for every $x\\in R$",
+      "id": "common_rational_polynomials",
+      "lean_fragment": "    ∃ (D : ℚ[X]) (N : R → ℚ[X]),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $D(a)>0$ for every real $a>0$",
+      "id": "positive_real_denominator",
+      "lean_fragment": "      (∀ α : ℝ, 0 < α → 0 < eval₂ (Rat.castHom ℝ) α D) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and for each $0<\\alpha\\le 1$ the stationary distribution exists, is unique",
+      "id": "existence_and_uniqueness",
+      "lean_fragment": "      (∀ α : ℝ, 0 < α → α ≤ 1 → ∃! π : R → ℝ, AyyerSinglaDenominator.Stationary α π) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $\\pi_\\alpha(x)=N_x(\\alpha)/D(\\alpha)$ for every $x$",
+      "id": "evaluation_of_stationary_probabilities",
+      "lean_fragment": "      (∀ (α : ℝ) (π : R → ℝ), 0 < α → α ≤ 1 → AyyerSinglaDenominator.Stationary α π →\n        ∀ x, π x = eval₂ (Rat.castHom ℝ) α (N x) / eval₂ (Rat.castHom ℝ) α D) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require that\n$$\n\\operatorname{lcm}_{x\\in R}\\operatorname{den}\\!\\left(\\frac{N_x(X)}{D(X)}\\right)\n$$\nsplit over $\\mathbb{Q}$. Here $\\operatorname{den}$ is the monic denominator after reduction in $\\mathbb{Q}(X)$, and a nonzero constant counts as an empty product of linear factors.",
+      "id": "splitting_of_reduced_lcm",
+      "lean_fragment": "      (univ.lcm fun x => (embed (N x) / embed D).denom).Splits",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0ae722e3e356d3dd7a42cc2b2594d70d73899e3",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the partition function as the least common multiple of the reduced rational-function denominators. The pinned Lean declaration yields a common rational polynomial representation and proves that the reduced least common denominator splits.",
+      "credit": "Arvind Ayyer and Pooja Singla pose the question in arXiv:1605.05089v4, §7, p. 23. Their Corollary 2.5 gives the uniform-walk recurrence and Theorem 5.8 gives the finite chain ring formula. TrureTuring contributors provide StationaryDenominator.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Ayyer and Singla observed that the stationary partition function has only linear factors in the cases they studied. They ask why this occurs for the walk with uniform addition and multiplication on finite commutative rings.",
+      "statement": "For a finite commutative ring $R$ with identity, consider the Markov chain that updates a state $y\\in R$ by adding a uniform element of $R$ with probability $\\alpha$, or by multiplying by a uniform element of $R$ with probability $1-\\alpha$, where $0<\\alpha\\le 1$. Does the least common denominator of the stationary probabilities, viewed as rational functions of the parameter, always split into linear factors over $\\mathbb{Q}$?\n\nMore precisely, for each $R$, can one choose $D\\in\\mathbb{Q}[X]$ and $N_x\\in\\mathbb{Q}[X]$ for every $x\\in R$ such that $D(a)>0$ for every real $a>0$, and for each $0<\\alpha\\le 1$ the stationary distribution exists, is unique, and satisfies $\\pi_\\alpha(x)=N_x(\\alpha)/D(\\alpha)$ for every $x$? Require that\n$$\n\\operatorname{lcm}_{x\\in R}\\operatorname{den}\\!\\left(\\frac{N_x(X)}{D(X)}\\right)\n$$\nsplit over $\\mathbb{Q}$. Here $\\operatorname{den}$ is the monic denominator after reduction in $\\mathbb{Q}(X)$, and a nonzero constant counts as an empty product of linear factors.",
+      "title": "Ayyer–Singla’s stationary denominator factorization question for finite commutative rings"
+    },
+    "zh": {
+      "contribution": "冻结命题用各平稳概率在有理函数域中约分后的分母的最小公倍式定义配分函数。固定 Lean 声明给出整段参数区间共用的有理多项式表示，并证明该最小公倍式在有理数域上完全分裂。",
+      "credit": "Arvind Ayyer 与 Pooja Singla 在 arXiv:1605.05089v4 第 7 节第 23 页提出问题，推论 2.5 给出均匀游走的递推，定理 5.8 给出有限链环的公式。TrureTuring 团队在提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 StationaryDenominator.result 给出一般形式化证明。",
+      "motivation": "Ayyer 与 Singla 在所计算的例子中发现，平稳分布的配分函数只含一次因式。他们询问有限含幺交换环上均匀加法和均匀乘法生成的游走为何有这种分解。",
+      "statement": "设 $R$ 为有限含幺交换环。考虑如下马尔可夫链：从状态 $y\\in R$ 出发，以概率 $\\alpha$ 加上一个从 $R$ 中均匀抽取的元素，以概率 $1-\\alpha$ 乘以一个从 $R$ 中均匀抽取的元素，其中 $0<\\alpha\\le 1$。将平稳概率视为参数的有理函数，它们的最小公分母是否总能在 $\\mathbb{Q}$ 上分解为一次因式？\n\n具体地，对每个 $R$，能否选取 $D\\in\\mathbb{Q}[X]$ 和每个 $x\\in R$ 对应的 $N_x\\in\\mathbb{Q}[X]$，使得对所有实数 $a>0$ 都有 $D(a)>0$，且对每个 $0<\\alpha\\le 1$，平稳分布存在且唯一，并对所有 $x$ 满足 $\\pi_\\alpha(x)=N_x(\\alpha)/D(\\alpha)$？要求\n$$\n\\operatorname{lcm}_{x\\in R}\\operatorname{den}\\!\\left(\\frac{N_x(X)}{D(X)}\\right)\n$$\n在 $\\mathbb{Q}$ 上完全分裂。这里 $\\operatorname{den}$ 表示在 $\\mathbb{Q}(X)$ 中约分后的首一分母，非零常数视为一次因式的空积。",
+      "title": "Ayyer–Singla 有限交换环平稳分母的一次因式分解问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171642-760D-ayyer-singla-2019-stationary-denominator-factorization",
+  "review_scope": {
+    "boundary_cases": "The hypothesis includes alpha equal to one, excludes zero, and allows the trivial ring. The monic constant denominator is one and has no linear factors.",
+    "correspondence": {
+      "conclusion": "One rational polynomial denominator and one numerator per state represent the unique stationary law throughout (0, 1]. The least common multiple of the reduced denominators splits into linear factors over the rationals.",
+      "correspondence": "Lean encodes the two fiber cardinalities, a nonnegative invariant vector of mass one, witnesses outside the real parameter binders, and the finite least common multiple of the reduced RatFunc.denom values.",
+      "definitions": "Equations (2.1) and (2.4) specify the uniform walk. Definition 5.1 and (5.1) specify stationarity. The frozen source defines reduction and least common multiple over the rational function field.",
+      "hypotheses": "The ring is finite, commutative and unital. The real transition parameter is in (0, 1] and both conditional ring-element distributions are uniform. The common polynomial denominator is positive at all positive real inputs.",
+      "reviewer": "site-review-0nVA6I4zDskn0rmeU-6c8-P-S2xKmEonwrGqmQEU8YA",
+      "scope": "The registration covers the general qualitative factorization question for the commutative uniform walk. The squarefree product, noncommutative partition function, and sharper mixing bounds are separate questions in §7.",
+      "source_statement": "The qualitative question in §7, p. 23 follows the definition of the partition function as the least common denominator of stationary probabilities and the finite chain ring example from Theorem 5.8."
+    },
+    "dependencies": "The frozen source uses the uniform finite-ring walk and its master equation. The author recurrence and the finite chain ring formula provide the source context. The fixed Lean theorem uses the same predicates and supplies the four concluding conjuncts.",
+    "domains": "States are in the finite commutative ring with identity, probabilities and evaluations are real, and symbolic coefficients and reduced denominators are rational.",
+    "nonvacuity": "The ring admits a uniform probability measure and the additive branch has positive probability throughout (0, 1]. A stationary law must exist, and positivity at one forces a nonzero common denominator.",
+    "preparer": "site-publication-b0ae722e3e356d3dd7a42cc2b2594d70d73899e3",
+    "reviewer": "site-review-0nVA6I4zDskn0rmeU-6c8-P-S2xKmEonwrGqmQEU8YA",
+    "source_sha256": "3201d1aeebc979e9d6fe26e0b87a81e41b4d9120377afc94dd737431d9b742d3",
+    "target_digest": "1e20d0880f6b4063499cb0206f2f54c5b5b0bd0a4ece51e9c67ef4f3bd06e55d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arvind Ayyer",
+      "Pooja Singla"
+    ],
+    "locator": "§7, p. 23, first full paragraph, the sentences ending “Why this factorization happens is an open question.” The uniform walk is defined in §2, Eq. (2.4), p. 3.",
+    "path": "README.md",
+    "prior_credit": "Ayyer and Singla posed the general question in §7 of the cited version and gave the stationary recursion in Corollary 2.5 and the finite chain ring example via Theorem 5.8. The fixed TrureTuring theorem StationaryDenominator.result proves the rational factorization for every finite commutative ring with identity under uniform addition and multiplication.",
+    "revision": "b0ae722e3e356d3dd7a42cc2b2594d70d73899e3",
+    "sha256": "3201d1aeebc979e9d6fe26e0b87a81e41b4d9120377afc94dd737431d9b742d3"
+  },
+  "source_digest": "3201d1aeebc979e9d6fe26e0b87a81e41b4d9120377afc94dd737431d9b742d3",
+  "sources": {
+    "README.md": {
+      "sha256": "3201d1aeebc979e9d6fe26e0b87a81e41b4d9120377afc94dd737431d9b742d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Field\nimport Mathlib.Algebra.GCDMonoid.Finset\nimport Mathlib.Algebra.Polynomial.Splits\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.FieldTheory.RatFunc.AsPolynomial\n\nopen Finset Polynomial\n\nuniverse u\n\n/-- The transition from `y` to `x` when both ring elements are sampled uniformly. -/\nnoncomputable def AyyerSinglaDenominator.transition {R : Type u}\n    [CommRing R] [Fintype R] [DecidableEq R] (α : ℝ) (y x : R) : ℝ :=\n  α * ((univ.filter fun r : R => y + r = x).card : ℝ) / Fintype.card R +\n    (1 - α) * ((univ.filter fun r : R => y * r = x).card : ℝ) / Fintype.card R\n\n/-- A probability vector fixed by the transition matrix. -/\ndef AyyerSinglaDenominator.Stationary {R : Type u}\n    [CommRing R] [Fintype R] [DecidableEq R] (α : ℝ) (π : R → ℝ) : Prop :=\n  (∀ x, 0 ≤ π x) ∧ (∑ x, π x) = 1 ∧\n    ∀ x, π x = ∑ y, π y * AyyerSinglaDenominator.transition α y x\n\n/-- Ayyer–Singla, Section 7, p. 23. The reduced stationary denominator splits over ℚ. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) [CommRing R] [Fintype R] [DecidableEq R],\n    let embed := algebraMap ℚ[X] (RatFunc ℚ)\n    ∃ (D : ℚ[X]) (N : R → ℚ[X]),\n      (∀ α : ℝ, 0 < α → 0 < eval₂ (Rat.castHom ℝ) α D) ∧\n      (∀ α : ℝ, 0 < α → α ≤ 1 → ∃! π : R → ℝ, AyyerSinglaDenominator.Stationary α π) ∧\n      (∀ (α : ℝ) (π : R → ℝ), 0 < α → α ≤ 1 → AyyerSinglaDenominator.Stationary α π →\n        ∀ x, π x = eval₂ (Rat.castHom ℝ) α (N x) / eval₂ (Rat.castHom ℝ) α D) ∧\n      (univ.lcm fun x => (embed (N x) / embed D).denom).Splits\n",
+    "state": "preparing",
+    "target_digest": "1e20d0880f6b4063499cb0206f2f54c5b5b0bd0a4ece51e9c67ef4f3bd06e55d"
+  },
+  "target_id": "proposition"
+}

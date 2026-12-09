@@ -24,6 +24,30 @@
           "value": "有限链环的平稳概率分母具有一次因式。该问题询问对任意有限含幺交换环，将每个平稳概率约分后，最小公分母是否仍具有这种分解。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypothesis includes alpha equal to one, excludes zero, and allows the trivial ring. The monic constant denominator is one and has no linear factors.",
+        "correspondence": {
+          "conclusion": "One rational polynomial denominator and one numerator per state represent the unique stationary law throughout (0, 1]. The least common multiple of the reduced denominators splits into linear factors over the rationals.",
+          "correspondence": "Lean encodes the two fiber cardinalities, a nonnegative invariant vector of mass one, witnesses outside the real parameter binders, and the finite least common multiple of the reduced RatFunc.denom values.",
+          "definitions": "Equations (2.1) and (2.4) specify the uniform walk. Definition 5.1 and (5.1) specify stationarity. The frozen source defines reduction and least common multiple over the rational function field.",
+          "hypotheses": "The ring is finite, commutative and unital. The real transition parameter is in (0, 1] and both conditional ring-element distributions are uniform. The common polynomial denominator is positive at all positive real inputs.",
+          "reviewer": "site-review-0nVA6I4zDskn0rmeU-6c8-P-S2xKmEonwrGqmQEU8YA",
+          "scope": "The registration covers the general qualitative factorization question for the commutative uniform walk. The squarefree product, noncommutative partition function, and sharper mixing bounds are separate questions in §7.",
+          "source_statement": "The qualitative question in §7, p. 23 follows the definition of the partition function as the least common denominator of stationary probabilities and the finite chain ring example from Theorem 5.8."
+        },
+        "dependencies": "The frozen source uses the uniform finite-ring walk and its master equation. The author recurrence and the finite chain ring formula provide the source context. The fixed Lean theorem uses the same predicates and supplies the four concluding conjuncts.",
+        "domains": "States are in the finite commutative ring with identity, probabilities and evaluations are real, and symbolic coefficients and reduced denominators are rational.",
+        "evidence": {
+          "audit_sha256": "adc3040d3d0fca74ccd8dbda48421d85e5a983c26931988191ea21ee248037af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b8cee9d8020bcddc2b091cd45b8a3f2956a0e5af5c634d54ff8ee867cb7007f"
+        },
+        "nonvacuity": "The ring admits a uniform probability measure and the additive branch has positive probability throughout (0, 1]. A stationary law must exist, and positivity at one forces a nonzero common denominator.",
+        "preparer": "site-publication-b0ae722e3e356d3dd7a42cc2b2594d70d73899e3",
+        "reviewer": "site-review-0nVA6I4zDskn0rmeU-6c8-P-S2xKmEonwrGqmQEU8YA",
+        "source_sha256": "3201d1aeebc979e9d6fe26e0b87a81e41b4d9120377afc94dd737431d9b742d3",
+        "target_digest": "1e20d0880f6b4063499cb0206f2f54c5b5b0bd0a4ece51e9c67ef4f3bd06e55d"
+      },
       "source": {
         "authors": [
           "Arvind Ayyer",
@@ -35,7 +59,7 @@
         "revision": "b0ae722e3e356d3dd7a42cc2b2594d70d73899e3",
         "sha256": "3201d1aeebc979e9d6fe26e0b87a81e41b4d9120377afc94dd737431d9b742d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e20d0880f6b4063499cb0206f2f54c5b5b0bd0a4ece51e9c67ef4f3bd06e55d"
     }
   }

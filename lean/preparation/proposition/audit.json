@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trivial unital ring is included and has a one-element state space.",
+      "clause": "finite_unital_commutative_rings",
+      "conclusion": "The four conclusion clauses apply to every ring in that domain under the specified walk.",
+      "definitions": "CommRing supplies commutative ring operations and a multiplicative identity, and Fintype enumerates the carrier.",
+      "dependencies": "The same finite ring carrier indexes the transition fibers, stationary coordinates, and the least common multiple.",
+      "hypotheses": "DecidableEq permits finite enumeration of fibers and is available for any finite carrier.",
+      "nonvacuity": "The ring contains zero, so the state space has positive cardinality and supports a uniform probability law.",
+      "quantifiers": "The universal quantifier ranges over each carrier type in universe u with the specified instances.",
+      "scope_and_credit": "Section 2, p. 2 specifies the ring domain. Section 7 treats the noncommutative partition function as a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The multiplication term vanishes at alpha equal to one. An empty multiplicative fiber contributes zero.",
+      "clause": "uniform_transition",
+      "conclusion": "The Lean sum of the two terms is the displayed transition probability P_alpha(y,x) from y to x.",
+      "definitions": "The two finite filters count the fibers y+r=x and yr=x. Division by the real cardinality gives the conditional probabilities.",
+      "dependencies": "The filters use decidable equality. Fiber sizes and the carrier size are coerced from natural numbers to reals.",
+      "hypotheses": "Addition has weight alpha and multiplication has weight one minus alpha. Either conditional distribution on R is uniform.",
+      "nonvacuity": "For each pair y,x the additive fiber has element x-y, and the additive weight is strictly positive on the probability interval.",
+      "quantifiers": "The transition is defined for every ordered pair of states y and x and counts all ring elements r producing that move.",
+      "scope_and_credit": "Equations (2.1) and (2.4), pp. 2–3, specify this walk. Its transition matrix is the uniform specialization of (2.5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All states including zero are covered, and at alpha equal to one the stationary law is uniform.",
+      "clause": "stationary_probability_vector",
+      "conclusion": "The Lean predicate sums pi(y) times the transition from y to x, giving the x coordinate of the row-vector equation pi P = pi.",
+      "definitions": "Stationary combines pointwise nonnegativity, total mass one, and invariance under one step of the chain.",
+      "dependencies": "The invariance condition depends on the transition defined above and preserves its source-to-destination order.",
+      "hypotheses": "The stochastic interpretation uses the parameter interval, with all state sums over the finite carrier.",
+      "nonvacuity": "The total mass requirement makes pi a probability law and excludes the zero solution of the balance equation.",
+      "quantifiers": "At each admissible alpha the candidate pi is a function on R and the balance equation holds at every coordinate.",
+      "scope_and_credit": "Definition 5.1 on p. 17 and the master equation (5.1) on p. 18 specify the stationary row vector and its coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existential quantifiers permit a constant D and permit constant numerators.",
+      "clause": "common_rational_polynomials",
+      "conclusion": "One symbolic representation serves all coordinates of the stationary probability vector throughout the interval.",
+      "definitions": "D has rational coefficients and N assigns a rational coefficient polynomial to each state of R.",
+      "dependencies": "The witnesses give symbolic rational functions via the polynomial embedding and numeric values via real evaluation.",
+      "hypotheses": "The later positivity conjunct forces the shared denominator D to be nonzero.",
+      "nonvacuity": "The shared witnesses express more than the existence of unrelated numerical quotients at each parameter.",
+      "quantifiers": "One denominator and one family of numerators are chosen after fixing R and before quantifying the parameter.",
+      "scope_and_credit": "The shared polynomial witnesses make the partition function of §7 precise, using the stationary probabilities of Corollary 2.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positivity includes one and values above one. Stationarity is asserted on (0, 1].",
+      "clause": "positive_real_denominator",
+      "conclusion": "The evaluation of D is strictly positive at each positive real input, ensuring legitimate real division on the probability interval.",
+      "definitions": "eval₂ with Rat.castHom ℝ gives real evaluation of the common rational coefficient polynomial D.",
+      "dependencies": "The fixed theorem establishes positivity in lines 401–408 before using it for cancellation and evaluation.",
+      "hypotheses": "This conjunct assumes the real input is positive, and uses the same D for all such inputs.",
+      "nonvacuity": "Evaluation at one forces D to be nonzero as a polynomial and as an element of the rational function field.",
+      "quantifiers": "The positivity conjunct ranges over all real alpha strictly greater than zero.",
+      "scope_and_credit": "The positivity conjunct records the frozen witness requirement while the source probability range follows (2.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis includes one and excludes zero, where the paper's positive additive transition argument may fail.",
+      "clause": "existence_and_uniqueness",
+      "conclusion": "Stationary existence and uniqueness appear explicitly as the second conjunct inside the shared polynomial witnesses.",
+      "definitions": "The ∃! expression asserts existence and equality of every stationary probability vector with the witness.",
+      "dependencies": "The unique existence assertion depends on the transition and stationary definitions and supplies a law for the later ratio formula.",
+      "hypotheses": "The additive probability is strictly positive and the multiplicative probability is nonnegative throughout the parameter interval.",
+      "nonvacuity": "Proposition 2.1 and the paragraph that follows supply the justification for a unique stationary distribution at every admissible alpha.",
+      "quantifiers": "For every real alpha in (0, 1] there exists exactly one real-valued function on R satisfying Stationary.",
+      "scope_and_credit": "Section 2, p. 3, proves existence and uniqueness for the chain with general multiplier distribution, including the uniform specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pointwise equality includes alpha equal to one. Above one, the separate positivity requirement on D still applies.",
+      "clause": "evaluation_of_stationary_probabilities",
+      "conclusion": "The stationary coordinate pi(x) equals the quotient of the evaluations of N(x) and D at the given parameter.",
+      "definitions": "Numerator and denominator are evaluated by mapping the rational coefficients into the reals and substituting the same alpha.",
+      "dependencies": "Every state and every parameter uses the witnesses D and N chosen once for the ring.",
+      "hypotheses": "The evaluation clause assumes the range (0, 1] and the full nonnegative mass-one stationarity predicate.",
+      "nonvacuity": "Unique existence gives a stationary vector at each input, and strict positivity of D ensures its value can serve as the denominator.",
+      "quantifiers": "For each admissible real alpha and every stationary vector pi, the ratio identity is quantified over all x in R.",
+      "scope_and_credit": "Corollary 2.5 gives a recurrence for these stationary probabilities. The frozen target and fixed Lean declaration express the common rational representation explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The monic constant denominator is one and gives an empty product of linear factors. Splitting is invariant under nonzero scalar multiplication.",
+      "clause": "splitting_of_reduced_lcm",
+      "conclusion": "The least common multiple of the reduced denominators splits over the rationals, with multiplicity allowed.",
+      "definitions": "RatFunc.denom is the monic denominator of the quotient after reduction in the field of rational functions over the rationals.",
+      "dependencies": "The symbolic embedding is algebraMap ℚ[X] (RatFunc ℚ). The univ.lcm uses the reduced denominators after taking the quotients.",
+      "hypotheses": "D is nonzero by the positivity clause and the represented coordinates come from the shared numerator family.",
+      "nonvacuity": "Rational functions agreeing throughout the interval are identical, so the reduced least common denominator is intrinsic to the stationary law.",
+      "quantifiers": "The least common multiple collects the reduced denominators over every state of the finite ring in the symbolic variable X.",
+      "scope_and_credit": "Ayyer and Singla pose the qualitative question in §7, p. 23. TrureTuring's fixed theorem proves the reduced-denominator splitting assertion for this walk.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b8cee9d8020bcddc2b091cd45b8a3f2956a0e5af5c634d54ff8ee867cb7007f",
+  "repository": "lean4human/L4H-20261209-171642-760D-ayyer-singla-2019-stationary-denominator-factorization",
+  "reviewer_operation": "site-review-0nVA6I4zDskn0rmeU-6c8-P-S2xKmEonwrGqmQEU8YA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript fixes the general qualitative question from arXiv:1605.05089v4, §7, p. 23. Its clauses cover the ring domain, the transition and stationary definitions, the ordering of the shared witnesses and parameter quantifiers, positivity at every positive real input, existence and uniqueness, pointwise evaluations, and the reduced symbolic least common multiple. These obligations occur in README.md lines 5–11 and 19–24 and Target.lean lines 12–32. Ayyer and Singla receive credit for the question, Corollary 2.5, and Theorem 5.8. The fixed TrureTuring declaration provides the affirmative result for the frozen proposition.",
+  "source_digest": "3201d1aeebc979e9d6fe26e0b87a81e41b4d9120377afc94dd737431d9b742d3",
+  "target_id": "proposition"
+}
