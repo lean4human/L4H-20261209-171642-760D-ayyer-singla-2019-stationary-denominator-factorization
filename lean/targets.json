@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171642-760D-ayyer-singla-2019-stationary-denominator-factorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite commutative ring $R$ with identity, consider the Markov chain that updates a state $y\\in R$ by adding a uniform element of $R$ with probability $\\alpha$, or by multiplying by a uniform element of $R$ with probability $1-\\alpha$, where $0<\\alpha\\le 1$. Does the least common denominator of the stationary probabilities, viewed as rational functions of the parameter, always split into linear factors over $\\mathbb{Q}$?\n\nMore precisely, for each $R$, can one choose $D\\in\\mathbb{Q}[X]$ and $N_x\\in\\mathbb{Q}[X]$ for every $x\\in R$ such that $D(a)>0$ for every real $a>0$, and for each $0<\\alpha\\le 1$ the stationary distribution exists, is unique, and satisfies $\\pi_\\alpha(x)=N_x(\\alpha)/D(\\alpha)$ for every $x$? Require that\n$$\n\\operatorname{lcm}_{x\\in R}\\operatorname{den}\\!\\left(\\frac{N_x(X)}{D(X)}\\right)\n$$\nsplit over $\\mathbb{Q}$. Here $\\operatorname{den}$ is the monic denominator after reduction in $\\mathbb{Q}(X)$, and a nonzero constant counts as an empty product of linear factors.",
+          "title": "Ayyer–Singla’s stationary denominator factorization question for finite commutative rings",
+          "value": "The question asks whether the linear factors seen in finite chain rings persist for arbitrary finite commutative rings after each stationary probability has been reduced."
+        },
+        "zh": {
+          "statement": "设 $R$ 为有限含幺交换环。考虑如下马尔可夫链：从状态 $y\\in R$ 出发，以概率 $\\alpha$ 加上一个从 $R$ 中均匀抽取的元素，以概率 $1-\\alpha$ 乘以一个从 $R$ 中均匀抽取的元素，其中 $0<\\alpha\\le 1$。将平稳概率视为参数的有理函数，它们的最小公分母是否总能在 $\\mathbb{Q}$ 上分解为一次因式？\n\n具体地，对每个 $R$，能否选取 $D\\in\\mathbb{Q}[X]$ 和每个 $x\\in R$ 对应的 $N_x\\in\\mathbb{Q}[X]$，使得对所有实数 $a>0$ 都有 $D(a)>0$，且对每个 $0<\\alpha\\le 1$，平稳分布存在且唯一，并对所有 $x$ 满足 $\\pi_\\alpha(x)=N_x(\\alpha)/D(\\alpha)$？要求\n$$\n\\operatorname{lcm}_{x\\in R}\\operatorname{den}\\!\\left(\\frac{N_x(X)}{D(X)}\\right)\n$$\n在 $\\mathbb{Q}$ 上完全分裂。这里 $\\operatorname{den}$ 表示在 $\\mathbb{Q}(X)$ 中约分后的首一分母，非零常数视为一次因式的空积。",
+          "title": "Ayyer–Singla 有限交换环平稳分母的一次因式分解问题",
+          "value": "有限链环的平稳概率分母具有一次因式。该问题询问对任意有限含幺交换环，将每个平稳概率约分后，最小公分母是否仍具有这种分解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arvind Ayyer",
+          "Pooja Singla"
+        ],
+        "locator": "§7, p. 23, first full paragraph, the sentences ending “Why this factorization happens is an open question.” The uniform walk is defined in §2, Eq. (2.4), p. 3.",
+        "path": "README.md",
+        "prior_credit": "Ayyer and Singla posed the general question in §7 of the cited version and gave the stationary recursion in Corollary 2.5 and the finite chain ring example via Theorem 5.8. The fixed TrureTuring theorem StationaryDenominator.result proves the rational factorization for every finite commutative ring with identity under uniform addition and multiplication.",
+        "revision": "b0ae722e3e356d3dd7a42cc2b2594d70d73899e3",
+        "sha256": "3201d1aeebc979e9d6fe26e0b87a81e41b4d9120377afc94dd737431d9b742d3"
+      },
+      "state": "preparing",
+      "target_digest": "1e20d0880f6b4063499cb0206f2f54c5b5b0bd0a4ece51e9c67ef4f3bd06e55d"
+    }
+  }
 }
